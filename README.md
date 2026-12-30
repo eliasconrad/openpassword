@@ -1,5 +1,5 @@
 <p align="center">
-  <img src=".github/assets/icon.png" alt="OpenPassword" width="128">
+  <img src=".github/assets/icon.png" alt="OpenPassword" width="112">
 </p>
 
 <h1 align="center">OpenPassword</h1>
@@ -10,27 +10,18 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/eliasconrad/openpassword/releases/latest"><img alt="Download" src="https://img.shields.io/github/v/release/eliasconrad/openpassword?style=for-the-badge&label=download&color=3b5cf6"></a>
-  <a href="#verify-your-download"><img alt="Notarized by Apple" src="https://img.shields.io/badge/notarized_by-Apple-000?style=for-the-badge&logo=apple&logoColor=white"></a>
-  <img alt="macOS 14+ on Apple Silicon" src="https://img.shields.io/badge/macOS_14+-Apple_Silicon-000?style=for-the-badge&logo=apple&logoColor=white">
-</p>
-<p align="center">
-  <a href="#your-passwords-stay-on-your-mac"><img alt="100% local" src="https://img.shields.io/badge/vault-100%25_local-2ea043?style=flat-square"></a>
-  <a href="#your-passwords-stay-on-your-mac"><img alt="No telemetry" src="https://img.shields.io/badge/telemetry-none-2ea043?style=flat-square"></a>
-  <a href="#your-passwords-stay-on-your-mac"><img alt="No account" src="https://img.shields.io/badge/account-not_needed-2ea043?style=flat-square"></a>
-  <img alt="Swift 6" src="https://img.shields.io/badge/Swift-6-F05138?style=flat-square&logo=swift&logoColor=white">
-  <a href="LICENSE"><img alt="License AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-111?style=flat-square"></a>
-  <a href="https://www.npmjs.com/package/openpassword"><img alt="npm" src="https://img.shields.io/npm/v/openpassword?style=flat-square&color=111&logo=npm"></a>
+  <a href="https://github.com/eliasconrad/openpassword/releases/latest"><img src=".github/assets/download.svg" alt="Download for Mac" height="52"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/eliasconrad/openpassword/releases/latest"><b>Download for Mac</b></a> ·
-  <a href="#install">Install</a> ·
-  <a href="#your-passwords-stay-on-your-mac">Privacy</a> ·
-  <a href="#openpassword-vs-1password">vs 1Password</a> ·
-  <a href="#for-ai-agents">For AI agents</a> ·
-  <a href="https://apps.eliasconrad.eu/openpassword/">Website</a>
+  <sub>Notarized by Apple&nbsp;&nbsp;·&nbsp;&nbsp;macOS 14+ on Apple Silicon&nbsp;&nbsp;·&nbsp;&nbsp;100% local&nbsp;&nbsp;·&nbsp;&nbsp;No account&nbsp;&nbsp;·&nbsp;&nbsp;No telemetry&nbsp;&nbsp;·&nbsp;&nbsp;AGPL-3.0</sub>
 </p>
+
+<p align="center">
+  <a href="#your-passwords-stay-on-your-mac">Privacy</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#openpassword-vs-1password">vs 1Password</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#for-ai-agents">For AI agents</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#install">Install</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://apps.eliasconrad.eu/openpassword/">Website</a>
+</p>
+
+<br>
 
 <p align="center">
   <img src=".github/assets/home.png" alt="OpenPassword home with security score and activity">
