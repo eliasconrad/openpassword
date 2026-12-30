@@ -1,0 +1,95 @@
+/* OpenPassword approval prompt. Built on the OpenCode Console dialog-v2, button-v2,
+   text-input-v2, tag and activity-facts components; this file only lays them out. */
+html, body.op-approval-body { margin: 0; background: transparent !important; overflow: hidden; }
+body.op-approval-body { font-family: Inter, "Inter Fallback", sans-serif; -webkit-font-smoothing: antialiased; color: var(--v2-text-text-base); font-size: 13px; font-weight: 440; line-height: 20px; letter-spacing: -0.04px; }
+#approval { padding: 20px; }
+
+/* The panel window is the overlay, so the dialog sits in normal flow. */
+.op-approval-body [data-component=dialog-v2] { position: static; inset: auto; display: block; pointer-events: auto; }
+.op-approval-body [data-component=dialog-v2] [data-slot=dialog-container] {
+  width: 100%; height: auto; max-height: none; overflow: hidden; border-radius: 12px;
+  background: var(--v2-background-bg-base);
+  box-shadow: inset 0 0 0 .5px var(--v2-border-border-base), 0 8px 16px 0 var(--v2-alpha-dark-30), 0 16px 32px 0 var(--v2-alpha-dark-30);
+}
+.op-approval-body [data-component=dialog-v2] [data-slot=dialog-container] > [data-slot=dialog-content] > [data-slot=dialog-body] { overflow: visible; }
+
+/* Hero: tinted radial glow keyed to the request risk, like the console chart washes. */
+.op-hero { align-self: stretch; box-sizing: border-box; width: 100%; position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 28px 24px 20px; text-align: center; isolation: isolate; }
+.op-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 340px 220px at 50% 0%, color-mix(in srgb, var(--op-tone) 38%, transparent) 0%, color-mix(in srgb, var(--op-tone) 10%, transparent) 55%, transparent 100%); }
+.op-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: .5px; background: var(--v2-border-border-muted); }
+.op-eyebrow { display: inline-flex; align-items: center; gap: 6px; color: var(--v2-text-text-muted); font-size: 11px; font-weight: 530; line-height: 16px; letter-spacing: .4px; text-transform: uppercase; }
+.op-logo-wrap { position: relative; width: 64px; height: 64px; }
+.op-logo-wrap::before { content: ""; position: absolute; inset: -18px; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--op-tone) 34%, transparent), transparent); filter: blur(6px); animation: op-breathe 2.8s var(--ease-in-out-console, ease-in-out) infinite; }
+.op-logo { position: relative; width: 64px; height: 64px; border-radius: 14px; display: block; object-fit: contain; }
+.op-logo.op-monogram { display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 530;
+  background-image: linear-gradient(180deg, var(--v2-alpha-light-20) 0%, var(--v2-alpha-light-0) 100%); background-color: var(--v2-background-bg-layer-03);
+  box-shadow: inset 0 0 0 .5px var(--v2-border-border-strong); color: var(--v2-text-text-base); }
+.op-caption { margin: 0; max-width: 440px; font-size: 15px; font-weight: 440; line-height: 22px; color: var(--v2-text-text-muted); }
+.op-caption strong { color: var(--v2-text-text-base); font-weight: 530; }
+.op-tags { display: flex; gap: 6px; justify-content: center; }
+
+.op-section { align-self: stretch; box-sizing: border-box; width: 100%; padding: 16px 20px 0; }
+.op-section .activity-card-inset { margin-top: 0; }
+.op-details-toggle { all: unset; cursor: default; display: flex; align-items: center; justify-content: space-between; width: 100%; color: var(--v2-text-text-base); font-weight: 530; }
+.op-details-toggle svg { color: var(--v2-icon-icon-muted); transition: transform .15s var(--ease-out-console, ease-out); }
+.op-details[data-collapsed] .op-details-toggle svg { transform: rotate(-90deg); }
+.op-details[data-collapsed] .activity-facts, .op-details[data-collapsed] .op-reason { display: none; }
+.op-details .activity-facts { margin-top: 4px; }
+.op-details .activity-facts > div { padding: 8px 0; align-items: flex-start; }
+.op-details .activity-facts dd { white-space: normal; overflow-wrap: anywhere; max-width: 70%; }
+.op-mono { font-family: "OpenCode Mono", ui-monospace, Menlo, monospace; font-size: 12px; }
+.op-reason { margin-top: 10px; padding-top: 10px; border-top: .5px solid var(--oc-border, var(--v2-border-border-muted)); }
+.op-reason-head { display: flex; align-items: center; gap: 8px; color: var(--v2-text-text-muted); }
+.op-reason-text { margin: 4px 0 0; color: var(--v2-text-text-base); }
+
+.op-callout { display: flex; gap: 8px; align-items: flex-start; border-radius: 6px; padding: 10px 12px; border: .5px solid var(--op-c-border); background: var(--op-c-bg); color: var(--v2-text-text-base); }
+.op-callout svg { flex: none; margin-top: 2px; color: var(--op-c-fg); }
+.op-callout[data-tone=warning] { --op-c-border: var(--v2-state-border-warning); --op-c-bg: var(--v2-state-bg-warning); --op-c-fg: var(--v2-state-fg-warning); }
+.op-callout[data-tone=danger] { --op-c-border: var(--v2-state-border-danger); --op-c-bg: var(--v2-state-bg-danger); --op-c-fg: var(--v2-state-fg-danger); }
+.op-callout[data-tone=info] { --op-c-border: color-mix(in srgb, var(--v2-blue-600) 45%, transparent); --op-c-bg: color-mix(in srgb, var(--v2-blue-600) 12%, var(--v2-background-bg-layer-01)); --op-c-fg: var(--v2-state-fg-info); }
+.op-callout[data-tone=success] { --op-c-border: var(--v2-state-border-success); --op-c-bg: var(--v2-state-bg-success); --op-c-fg: var(--v2-state-fg-success); }
+.op-callouts { display: flex; flex-direction: column; gap: 8px; }
+
+.op-auth { display: flex; flex-direction: column; gap: 8px; }
+.op-auth-label { display: flex; align-items: center; justify-content: space-between; color: var(--v2-text-text-muted); }
+.op-link { all: unset; cursor: default; color: var(--v2-state-fg-info); font-weight: 530; }
+.op-link:hover { text-decoration: underline; }
+.op-auth [data-component=text-input-v2] { width: 100%; }
+.op-auth [data-slot=text-input-v2-input] { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: var(--v2-text-text-base); font: inherit; padding: 0 10px; height: 100%; }
+.op-touchid { display: flex; align-items: center; gap: 10px; color: var(--v2-text-text-muted); }
+.op-touchid-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--v2-state-fg-success); background: var(--v2-state-bg-success); box-shadow: inset 0 0 0 .5px var(--v2-state-border-success); }
+.op-error { display: flex; align-items: center; gap: 6px; color: var(--v2-state-fg-danger); }
+
+.op-approval-body [data-slot=dialog-footer] { align-items: center; padding: 16px 20px; }
+.op-footer-spacer { flex: 1; }
+.op-footnote { align-self: stretch; padding: 0 20px 16px; color: var(--v2-text-text-faint, var(--v2-text-text-muted)); font-size: 11px; line-height: 16px; }
+
+@keyframes op-breathe { 0%, 100% { opacity: .75; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .op-logo-wrap::before { animation: none; } }
+
+/* Request details are never truncated: the body scrolls. Long agent-controlled text never pushes the risk callouts or buttons off screen. */
+#approval { height: 100vh; box-sizing: border-box; }
+.op-approval-body [data-component=dialog-v2], .op-approval-body [data-component=dialog-v2] [data-slot=dialog-container] { max-height: 100%; height: 100%; }
+.op-approval-body [data-component=dialog-v2] [data-slot=dialog-container] > [data-slot=dialog-content] { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.op-approval-body [data-component=dialog-v2] [data-slot=dialog-container] > [data-slot=dialog-content] > [data-slot=dialog-body] { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-bottom: 2px; }
+.op-hero, .op-fixed, .op-approval-body [data-slot=dialog-footer], .op-footnote { flex: none; }
+.op-fixed { align-self: stretch; width: 100%; }
+.op-caption { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.op-reason-text { overflow-wrap: anywhere; }
+
+/* Native NSVisualEffectView sits behind the card (ApprovalWebView); let it show through. */
+body.op-glass [data-component=dialog-v2] [data-slot=dialog-container] {
+  background: color-mix(in srgb, var(--v2-background-bg-base) 78%, transparent);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 0 0 0.5px rgba(0, 0, 0, 0.85), 0 8px 16px 0 var(--v2-alpha-dark-30), 0 16px 32px 0 var(--v2-alpha-dark-30);
+}
+/* Card arrival: soft spring, like Telegram's modal sheet. */
+[data-component=dialog-v2] [data-slot=dialog-container] { animation: op-card-in 320ms linear(0, 0.056 4.2%, 0.177 8.3%, 0.316 12.5%, 0.449 16.7%, 0.567 20.8%, 0.665 25%, 0.744 29.2%, 0.807 33.3%, 0.856 37.5%, 0.893 41.7%, 0.921 45.8%, 0.942 50%, 0.958 54.2%, 0.969 58.3%, 0.978 62.5%, 0.984 66.7%, 0.988 70.8%, 0.992 75%, 0.994 79.2%, 0.996 83.3%, 0.997 87.5%, 0.998 91.7%, 0.998 95.8%, 1) both; }
+[data-component=dialog-v2][data-settled] [data-slot=dialog-container] { animation: none; }
+@keyframes op-card-in { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: none; } }
+[data-component=button-v2] { transition: transform 300ms linear(0, 0.077 4.2%, 0.251 8.3%, 0.455 12.5%, 0.647 16.7%, 0.806 20.8%, 0.923 25%, 1.001 29.2%, 1.044 33.3%, 1.063 37.5%, 1.064 41.7%, 1.056 45.8%, 1.044 50%, 1.030 54.2%, 1.019 58.3%, 1.009 62.5%, 1.003 66.7%, 0.999 70.8%, 0.996 75%, 0.996 79.2%, 0.996 83.3%, 0.997 87.5%, 0.997 91.7%, 0.998 95.8%, 1), background-color 85ms ease; }
+[data-component=button-v2]:active:not(:disabled) { transform: scale(1.03); }
+@media (prefers-reduced-motion: reduce) {
+  [data-component=dialog-v2] [data-slot=dialog-container] { animation: none; }
+  [data-component=button-v2]:active { transform: none; }
+}

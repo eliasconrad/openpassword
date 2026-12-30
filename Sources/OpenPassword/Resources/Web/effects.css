@@ -1,0 +1,142 @@
+/* Motion and glass for OpenPassword.
+   Spring curves and glass values follow Telegram's Loom UI engine (MIT,
+   github.com/TelegramMessenger/Loom: LoomCore/Motion.swift, MenuMotion.swift,
+   MenuPanelLook.swift, NativeMaterial.swift, ModalAppearance.swift).
+   The main window stays solid like the OpenCode Console; glass is only on
+   floating layers (menus, palette, toasts, modals). */
+
+:root {
+  --tg-fast: 150ms;
+  --tg-base: 200ms;
+  --tg-ease-out: cubic-bezier(0, 0, 0.58, 1);
+  --tg-ease-default: cubic-bezier(0.25, 0.1, 0.25, 1);
+  /* soft spring (m3 k1000 c500, critical) */
+  --tg-soft: linear(0, 0.056 4.2%, 0.177 8.3%, 0.316 12.5%, 0.449 16.7%, 0.567 20.8%, 0.665 25%, 0.744 29.2%,
+    0.807 33.3%, 0.856 37.5%, 0.893 41.7%, 0.921 45.8%, 0.942 50%, 0.958 54.2%, 0.969 58.3%, 0.978 62.5%,
+    0.984 66.7%, 0.988 70.8%, 0.992 75%, 0.994 79.2%, 0.996 83.3%, 0.997 87.5%, 0.998 91.7%, 0.998 95.8%, 1);
+  /* stiff spring (m5 k900 c88, small overshoot): press and pop */
+  --tg-stiff: linear(0, 0.077 4.2%, 0.251 8.3%, 0.455 12.5%, 0.647 16.7%, 0.806 20.8%, 0.923 25%, 1.001 29.2%,
+    1.044 33.3%, 1.063 37.5%, 1.064 41.7%, 1.056 45.8%, 1.044 50%, 1.030 54.2%, 1.019 58.3%, 1.009 62.5%,
+    1.003 66.7%, 0.999 70.8%, 0.996 75%, 0.996 79.2%, 0.996 83.3%, 0.997 87.5%, 0.997 91.7%, 0.998 95.8%, 1);
+  /* menu bubble (omega 24.5, zeta 0.84) */
+  --tg-menu: linear(0, 0.054 4.2%, 0.177 8.3%, 0.325 12.5%, 0.472 16.7%, 0.603 20.8%, 0.714 25%, 0.802 29.2%,
+    0.869 33.3%, 0.918 37.5%, 0.953 41.7%, 0.976 45.8%, 0.991 50%, 1.000 54.2%, 1.005 58.3%, 1.007 62.5%,
+    1.008 66.7%, 1.007 70.8%, 1.006 75%, 1.005 79.2%, 1.004 83.3%, 1.003 87.5%, 1.002 91.7%, 1.001 95.8%, 1);
+  /* strength meter fill (k260 c28) */
+  --tg-meter: linear(0, 0.054 4.2%, 0.176 8.3%, 0.322 12.5%, 0.465 16.7%, 0.594 20.8%, 0.702 25%, 0.788 29.2%,
+    0.855 33.3%, 0.904 37.5%, 0.940 41.7%, 0.965 45.8%, 0.981 50%, 0.992 54.2%, 0.998 58.3%, 1.002 62.5%,
+    1.004 66.7%, 1.004 70.8%, 1.004 75%, 1.004 79.2%, 1.003 83.3%, 1.002 87.5%, 1.002 91.7%, 1.001 95.8%, 1);
+}
+
+/* ---- Glass on floating layers ---- */
+/* WebKit drops border-radius on a backdrop-filter while a transform animates, so menus
+   showed sharp corners until the spring ended. The glass lives on a ::before layer that
+   clip-path keeps round on every frame; the menu itself keeps its shadow. */
+.ov-dd-menu, .ov-pop-menu {
+  background: transparent !important;
+  isolation: isolate;
+  border-radius: 12px;
+  border-color: transparent !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.10), 0 0 0 0.5px rgba(0, 0, 0, 0.85), 0 3px 16px rgba(0, 0, 0, 0.32) !important;
+  transform-origin: top left;
+  animation: tg-menu-in 333ms var(--tg-menu) both;
+}
+.ov-dd-menu::before, .ov-pop-menu::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  border-radius: inherit; clip-path: inset(0 round 12px);
+  background: rgba(40, 40, 40, 0.60);
+  -webkit-backdrop-filter: blur(30px) saturate(2.4);
+  backdrop-filter: blur(30px) saturate(2.4);
+}
+.ov-dd-right .ov-dd-menu, .ov-dd-menu.ov-dd-right, .ov-pop-menu { transform-origin: top right; }
+.ov-dd-option:hover, .ov-pop-menu [role=menuitem]:hover { background: rgba(127, 127, 127, 0.15); }
+
+.ov-palette, .ov-toast {
+  background: transparent !important;
+  isolation: isolate;
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.10), 0 24px 60px rgba(0, 0, 0, 0.55) !important;
+}
+.ov-palette::before, .ov-toast::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  border-radius: inherit; clip-path: inset(0 round var(--ov-glass-radius, 12px));
+  background: rgba(13, 13, 13, 0.70);
+  -webkit-backdrop-filter: blur(30px) saturate(2.4);
+  backdrop-filter: blur(30px) saturate(2.4);
+}
+.ov-palette { position: relative; }
+.ov-palette { border-color: transparent !important; border-radius: 12px; animation: tg-pop-in 300ms var(--tg-stiff) both; }
+.ov-palette-overlay { animation: tg-dim-in var(--tg-fast) var(--tg-ease-out) both; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+
+/* ---- Modals: dim fades, sheet rises on the soft spring ---- */
+.ov-modal-overlay { animation: tg-dim-in var(--tg-fast) var(--tg-ease-out) both; }
+.ov-modal { animation: tg-sheet-in 300ms var(--tg-soft) both; }
+
+/* ---- Page switch: content settles in ---- */
+main[data-page-enter] > * { animation: tg-page-in 260ms var(--tg-soft) both; animation-delay: var(--ov-enter-delay, 0ms); }
+
+/* ---- Press feedback: buttons grow slightly, rows sink slightly ---- */
+[data-component=button-v2], [data-component=icon-button-v2], .ov-btn {
+  transition: transform 300ms var(--tg-stiff), background-color 85ms ease, color 85ms ease, box-shadow 120ms ease;
+}
+[data-component=button-v2]:active:not(:disabled), [data-component=icon-button-v2]:active:not(:disabled), .ov-btn:active:not(:disabled) { transform: scale(1.03); }
+.ov-dt-row, .ov-item-row, .ov-card.ov-stat { transition: transform 300ms var(--tg-stiff), background-color 85ms ease; }
+.ov-dt-row:active, .ov-item-row:active, .ov-card.ov-stat:active { transform: scale(0.985); }
+
+/* ---- Strength bars fill on the meter spring ---- */
+.ov-strength .ov-bar > i, .ov-bar > i { transition: background-color 500ms var(--tg-meter), transform 500ms var(--tg-meter); }
+
+/* Already on screen before this render: no entrance animation again. */
+[data-settled] { animation: none !important; }
+
+@keyframes tg-menu-in {
+  0% { transform: scale(0.42); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes tg-pop-in { from { transform: scale(0.94); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes tg-dim-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes tg-sheet-in { from { opacity: 0.1; transform: translateY(28px) scale(0.985); } to { opacity: 1; transform: none; } }
+@keyframes tg-page-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes tg-shake { 0%, 100% { transform: translateX(0); } 12.5%, 62.5% { transform: translateX(-3px); } 37.5%, 87.5% { transform: translateX(3px); } }
+.tg-shake { animation: tg-shake 320ms linear; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ov-dd-menu, .ov-pop-menu, .ov-palette, .ov-modal, main[data-page-enter] > * { animation-name: tg-dim-in; animation-duration: 150ms; }
+  [data-component=button-v2]:active, [data-component=icon-button-v2]:active, .ov-btn:active,
+  .ov-dt-row:active, .ov-item-row:active, .ov-card.ov-stat:active { transform: none; }
+  .tg-shake { animation: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .ov-dd-menu::before, .ov-pop-menu::before { background: #282828; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .ov-palette::before, .ov-toast::before { background: #0d0d0d; backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+
+/* Invisible ink over hidden secrets (ink.js). Bullets stay for layout and screen readers. */
+.ov-inked { position: relative; color: transparent !important; text-shadow: none; }
+.ov-ink { position: absolute; left: 0; top: 0; pointer-events: none; animation: tg-dim-in 300ms linear both; }
+
+/* ---- Toast: glass pill, stiff-spring rise, small pulse on repeat ---- */
+.ov-toast {
+  border: 0 !important; border-radius: 999px !important; --ov-glass-radius: 999px; height: 36px; padding: 0 16px 0 12px;
+  transform: translate(-50%, 16px) scale(0.96); opacity: 0;
+  transition: opacity 180ms var(--tg-ease-default), transform 320ms var(--tg-stiff) !important;
+}
+.ov-toast.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
+.ov-toast.pulse { animation: tg-toast-pulse 260ms var(--tg-stiff); }
+.ov-toast .ov-ic, .ov-toast svg { color: var(--v2-state-fg-success); }
+@keyframes tg-toast-pulse { 40% { transform: translate(-50%, 0) scale(1.04); } }
+
+/* ---- Copy button: icon becomes a check, then returns ---- */
+[data-action^="copy"] { position: relative; }
+[data-action^="copy"] > svg, [data-action^="copy"] > .ov-ic { transition: opacity 160ms var(--tg-ease-default), transform 300ms var(--tg-stiff), filter 160ms ease; }
+[data-action^="copy"].ov-copied > svg:not(.ov-copy-check svg), [data-action^="copy"].ov-copied > .ov-ic { opacity: 0; transform: scale(0.5); filter: blur(2px); }
+.ov-copy-check { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--v2-state-fg-success); opacity: 0; transform: scale(0.5); filter: blur(2px); pointer-events: none;
+  transition: opacity 160ms var(--tg-ease-default), transform 320ms var(--tg-stiff), filter 160ms ease; }
+.ov-copied .ov-copy-check { opacity: 1; transform: scale(1); filter: none; }
+.ov-copied-static, .ov-copied-static > *, .ov-copied-static .ov-copy-check { transition: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ov-toast { transform: translate(-50%, 0) !important; }
+  .ov-toast.pulse { animation: none; }
+  [data-action^="copy"] > svg, .ov-copy-check { transition: opacity 120ms linear !important; transform: none !important; filter: none !important; }
+}

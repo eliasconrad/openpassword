@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "OpenPassword",
+  "short_name": "OpenPassword",
+  "version": "0.1.0",
+  "description": "Autofill, save and passkeys from the OpenPassword app on this Mac.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA8XuRQ5ln5Y7WbgwEZqpiiLDR2MsrGZavxKmqIxhT4d9mQtaxSLptn2I5FsGqmbI2HFBuv7Gn0GdfQZaCwrYoxzbrNYN7s9JrsyohaIQivGTuoQ1n2fu00BAuqccn2Ig1plvPNOCTkdOZZnD/Ha/u/ezy7sfS4jWkty6+40L3OGwgxo3TfbA0bhcSPGsm5VyjCv4G12D1MGCnWqmNPn71nCoywIsCjhORPPw+EtfBRsFhpfTM9KnwBR0NrZRvAdGcOk59mXCyLy54FX4UjkfMvBqlHER3zZyViWAni9r8rkC8vdDyfIXct/9QNGtt5VPRDgZyhHqi0yZb2GWD8NYUKQIDAQAB",
+  "minimum_chrome_version": "111",
+  "permissions": ["nativeMessaging", "storage", "activeTab"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_title": "OpenPassword",
+    "default_popup": "popup/popup.html",
+    "default_icon": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" }
+  },
+  "icons": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" },
+  "content_scripts": [
+    {
+      "matches": ["https://*/*", "http://*/*"],
+      "js": ["content/webauthn-main.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://*/*", "http://*/*"],
+      "js": ["content/content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+  }
+}

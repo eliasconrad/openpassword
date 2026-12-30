@@ -1,0 +1,28 @@
+# macOS
+.DS_Store
+
+# Build output and packaged app
+.build/
+OpenPassword.app/
+OpenVault.app/
+*.xcuserstate
+
+# Local research captures and extracted third-party app (never commit)
+.rea/
+
+# Vault files and secrets (never commit)
+*.opv
+*.ovault
+*.key
+.env
+.env.*
+dist/
+
+# Provisioning profiles (made with the asc CLI, see signing/README.md)
+signing/*.provisionprofile
+
+# Local design-check hook settings
+.impeccable/
+
+# Polish audit screenshots (large, local only)
+docs/polish/shots/

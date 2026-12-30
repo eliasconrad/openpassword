@@ -1,0 +1,13 @@
+{
+  "name": "openpassword",
+  "version": "0.2.1",
+  "description": "Install OpenPassword, the local-first macOS password manager with safe agent access over MCP.",
+  "license": "AGPL-3.0-or-later",
+  "repository": { "type": "git", "url": "git+https://github.com/eliasconrad/openpassword.git" },
+  "homepage": "https://github.com/eliasconrad/openpassword",
+  "bin": { "openpassword": "bin/openpassword.js" },
+  "files": ["bin/", "README.md"],
+  "os": ["darwin"],
+  "engines": { "node": ">=18" },
+  "keywords": ["password-manager", "mcp", "macos", "secrets", "agents"]
+}

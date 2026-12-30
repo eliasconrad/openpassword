@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>OpenPassword</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <img class="logo" src="../icons/icon-32.png" alt="">
+    <span class="brand">OpenPassword</span>
+    <span class="pill" id="state" data-state="loading">Connecting</span>
+  </header>
+  <div class="search">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+    <input id="q" type="search" placeholder="Search logins" autocomplete="off" spellcheck="false">
+  </div>
+  <main id="body"></main>
+  <footer class="foot">
+    <button type="button" class="ghost" id="open">Open app</button>
+    <button type="button" class="ghost" id="lock">Lock</button>
+  </footer>
+  <script src="popup.js"></script>
+</body>
+</html>

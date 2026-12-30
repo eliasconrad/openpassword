@@ -1,0 +1,1 @@
+::highlight(search-match){background-color:var(--v2-state-border-warning);color:var(--color-foreground)}[data-color-scheme=dark] ::highlight(search-match){color:var(--v2-text-text-inverse)}.data-table-quiet{--data-table-row-hover:var(--v2-alpha-dark-2)}[data-color-scheme=dark] .data-table-quiet{--data-table-row-hover:var(--v2-alpha-light-4)}

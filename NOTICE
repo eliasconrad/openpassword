@@ -1,0 +1,18 @@
+OpenPassword
+Copyright (C) 2026 Elias Conrad
+
+The OpenPassword app, local core, CLI, and MCP bridge are free software:
+you can redistribute them and/or modify them under the terms of the GNU
+Affero General Public License as published by the Free Software Foundation,
+either version 3 of the License, or (at your option) any later version.
+
+They are distributed in the hope that they will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+FOR A PARTICULAR PURPOSE. See the LICENSE file for more details.
+
+The OpenPassword Cloud service (server, infrastructure, and billing code) is
+a separate proprietary product and is not part of this repository.
+
+Interface assets in Sources/OpenPassword/Resources/Web come from the MIT-licensed
+OpenCode UI and Console code. See THIRD_PARTY_NOTICES.md and LICENSES/. OpenPassword is not
+affiliated with, endorsed by, or sponsored by OpenCode, 1Password, or Proton.
