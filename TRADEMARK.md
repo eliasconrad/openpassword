@@ -10,4 +10,4 @@ The AGPL-3.0 license covers the source code. It does not give permission to use 
 - The names "OpenCode", "1Password", and "Proton Pass" belong to their owners.
   OpenPassword is not affiliated with or endorsed by any of them.
 
-Questions: hello@eliasconrad.eu
+Questions: open an issue at https://github.com/eliasconrad/openpassword/issues

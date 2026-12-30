@@ -1,6 +1,7 @@
 # Contributing to OpenPassword
 
-Thanks for wanting to help. This is a password manager, so a few rules keep it trustworthy.
+Thanks for wanting to help. Really. OpenPassword is in beta, and every bug report, idea and pull
+request makes it better. This is a password manager, so a few rules keep it trustworthy.
 
 > [!IMPORTANT]
 > OpenPassword comes with no warranty. Code you contribute is shared under the same

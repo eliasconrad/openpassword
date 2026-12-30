@@ -22,7 +22,6 @@
   agent edit approvals show full old and new values with size limits; `/health` shows status
   only. New README, use-at-your-own-risk text in README, CONTRIBUTING and SECURITY.
 - Migrations: none (vault format v2 unchanged).
-- Public repo recreated with one clean commit (owner request: no co-author lines). Release
-  v0.2.1 is gone with the old repo; v0.2.2 is the first release of the new repo.
+- Public repo recreated with a fresh history. v0.2.2 is its first release.
 - Rollback: delete release v0.2.2 and publish the 0.2.1 build again (kept locally), and
   `git revert` on a branch (never force-push).

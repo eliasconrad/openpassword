@@ -22,7 +22,7 @@
 - **Empty states and first run:** every empty list has a next step; an empty vault opens on
   "Your vault is ready" and shows no score until the first item.
 - **Faster UI:** screens are patched in place. Measured re-render 141.7 -> 21.0 ms and
-  navigation 173.9 -> 147.6 ms over 18 screens (docs/polish/NOTES.md).
+  navigation 173.9 -> 147.6 ms over 18 screens.
 
 ## Feature parity work (29 December 2026)
 

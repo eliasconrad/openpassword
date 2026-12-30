@@ -5,21 +5,28 @@
 <h1 align="center">OpenPassword</h1>
 
 <p align="center">
-  The password manager for people who build with AI.<br>
-  Free. Open source. Your vault never leaves your Mac.
+  <b>The free, open-source alternative to 1Password.</b><br>
+  All the features, on your Mac. Built for you and your AI agents.
 </p>
 
 <p align="center">
-  <a href="https://github.com/eliasconrad/openpassword/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/eliasconrad/openpassword?style=flat-square&label=download&color=3b5cf6"></a>
-  <a href="https://www.npmjs.com/package/openpassword"><img alt="npm" src="https://img.shields.io/npm/v/openpassword?style=flat-square&color=3b5cf6"></a>
-  <img alt="macOS 14+" src="https://img.shields.io/badge/macOS-14%2B-111?style=flat-square">
+  <a href="https://github.com/eliasconrad/openpassword/releases/latest"><img alt="Download" src="https://img.shields.io/github/v/release/eliasconrad/openpassword?style=for-the-badge&label=download&color=3b5cf6"></a>
+  <a href="#verify-your-download"><img alt="Notarized by Apple" src="https://img.shields.io/badge/notarized_by-Apple-000?style=for-the-badge&logo=apple&logoColor=white"></a>
+  <img alt="macOS 14+ on Apple Silicon" src="https://img.shields.io/badge/macOS_14+-Apple_Silicon-000?style=for-the-badge&logo=apple&logoColor=white">
+</p>
+<p align="center">
+  <a href="#your-passwords-stay-on-your-mac"><img alt="100% local" src="https://img.shields.io/badge/vault-100%25_local-2ea043?style=flat-square"></a>
+  <a href="#your-passwords-stay-on-your-mac"><img alt="No telemetry" src="https://img.shields.io/badge/telemetry-none-2ea043?style=flat-square"></a>
+  <a href="#your-passwords-stay-on-your-mac"><img alt="No account" src="https://img.shields.io/badge/account-not_needed-2ea043?style=flat-square"></a>
+  <img alt="Swift 6" src="https://img.shields.io/badge/Swift-6-F05138?style=flat-square&logo=swift&logoColor=white">
   <a href="LICENSE"><img alt="License AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-111?style=flat-square"></a>
-  <a href="https://github.com/eliasconrad/openpassword/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/eliasconrad/openpassword?style=flat-square&color=111"></a>
+  <a href="https://www.npmjs.com/package/openpassword"><img alt="npm" src="https://img.shields.io/npm/v/openpassword?style=flat-square&color=111&logo=npm"></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/eliasconrad/openpassword/releases/latest"><b>Download for Mac</b></a> ·
   <a href="#install">Install</a> ·
+  <a href="#your-passwords-stay-on-your-mac">Privacy</a> ·
   <a href="#openpassword-vs-1password">vs 1Password</a> ·
   <a href="#for-ai-agents">For AI agents</a> ·
   <a href="https://apps.eliasconrad.eu/openpassword/">Website</a>
@@ -29,17 +36,28 @@
   <img src=".github/assets/home.png" alt="OpenPassword home with security score and activity">
 </p>
 
-> [!WARNING]
-> OpenPassword is a public beta. Keep a backup of your passwords somewhere else for now.
-> You use it at your own risk. Read [what that means](#use-at-your-own-risk).
+> [!NOTE]
+> **OpenPassword is in beta.** We're collecting a lot of feedback right now, so tell me what you
+> miss: [open an issue](https://github.com/eliasconrad/openpassword/issues). The goal is simple:
+> the best free, open-source alternative to 1Password. More features, more secure, and cloud sync
+> later. Keep a backup of your passwords for now. You use the beta [at your own risk](#use-at-your-own-risk).
 
 ## Why I built this
 
-I use Claude Code and other agents every day. They need my API keys, and every time I pasted a key into a chat or a `.env` file I felt bad about it. Password managers were not made for this.
+I wanted 1Password without paying for it every month, and with code I can actually read. So I'm building it: a complete open-source alternative to 1Password, with the same features, for free.
 
-So I built one that is. Your agents can use a key without ever seeing it. Every time an agent wants something, you get a popup and approve it with Touch ID. And you can see exactly who used which password, when and why.
+And because I use Claude Code and other agents every day, OpenPassword is built for them too. Your agents can use your API keys without ever seeing them. When an agent wants something risky, you get a popup and approve it with Touch ID. And you always see who used which password, when and why.
 
-It also does everything I want from a normal password manager. Logins, passkeys, autofill, 2FA codes, a security score. All on your Mac, no account, no cloud, no subscription.
+Everything lives on your Mac. No account, no subscription, no cloud you have to trust.
+
+- **Agent access:** connect Claude, Codex, Cursor and more with one click
+- **Agentic passwords:** agents create, use and rotate logins and API keys, without seeing them
+- **MCP server:** built in, local only, every request on the record
+- **Complete security:** Secret Key plus master password, every item encrypted on its own, Touch ID
+- **Local on your Mac:** your vault never leaves it
+- **Save everything:** logins, passkeys, API keys, cards, notes, SSH keys, files and more
+
+**What's next:** the iPhone app is in progress. Version 2 brings OpenPassword Cloud: sync between your devices and shared vaults for teams, end-to-end encrypted.
 
 ## What you get
 
@@ -81,11 +99,45 @@ Logins, API keys, passkeys, cards, identities, SSH keys, Wi-Fi, bank accounts, l
 <img src=".github/assets/palette.png" alt="Command palette">
 <p align="center">⌘K finds any item or action. Everything has a shortcut. Press <code>?</code> to see them all.</p>
 
+## Your passwords stay on your Mac
+
+I know the feeling: you find a new app on GitHub and wonder if it sends your data somewhere, or if the download is malware. With a password manager that question matters more than anywhere else. So here is exactly how OpenPassword works, and how you can check every point yourself.
+
+**There is no OpenPassword server.** No account, no login, no cloud. Your vault is one encrypted file on your Mac: `~/Library/Application Support/OpenPassword/vault.opv`. There is simply nowhere I could send your passwords, and nothing in the code tries to.
+
+**The app makes exactly two internet connections:**
+
+| Connection | Why | What it sends |
+|---|---|---|
+| `github.com` (this repo's releases) | Checks for updates. You can turn it off in Settings > Account. | Nothing about you or your vault |
+| `api.pwnedpasswords.com` | Breach check. **Off until you turn it on.** | Only the first 5 characters of a SHA-1 hash ([k-anonymity](https://haveibeenpwned.com/API/v3#PwnedPasswords)). Never your password |
+
+Everything else stays on your Mac. The agent server and the browser extension talk only to `127.0.0.1`. The browser extension makes no internet requests: it only talks to the app through the browser's native messaging. The app's interface blocks every network request with a Content Security Policy (`connect-src 'none'`). Want proof? Watch OpenPassword with [LuLu](https://objective-see.org/products/lulu.html) or Little Snitch, or run `lsof -i -P | grep OpenPassword`.
+
+**Your vault is encrypted with two secrets.** Your master password and a Secret Key that is created on your Mac and never leaves it. Together they unlock a random 256-bit root key, which unlocks one key per vault. Every single item is encrypted on its own with AES-256-GCM. Even if someone copies your vault file, they get nothing without both secrets. The details are in [SECURITY.md](SECURITY.md).
+
+**Agents never see your secrets by default.** An agent gets a short-lived lease, and the secret goes straight into the command it runs. Revealing a secret needs Touch ID or your master password, every time.
+
+**No tracking.** The app counts which buttons you use, so you can see it in Settings > Privacy. That file stays on your Mac and is never uploaded. There are no analytics SDKs in this repo.
+
+### Verify your download
+
+Every release is signed with our Apple Developer ID (team `W767M6TSQ7`) and notarized by Apple. Check it before you open it:
+
+```bash
+spctl -a -vv /Applications/OpenPassword.app
+# accepted
+# source=Notarized Developer ID
+
+codesign -dv /Applications/OpenPassword.app 2>&1 | grep TeamIdentifier
+# TeamIdentifier=W767M6TSQ7
+```
+
+If you see anything else, don't open it. The npm installer checks the same signature before it installs, and it is [138 lines](npm/bin/openpassword.js) you can read in two minutes. Don't trust any of this blindly: the whole app is open source, and you can [build it yourself](#build-it-yourself).
+
 ## OpenPassword vs 1Password
 
-1Password is great, and they have agent tools too. But I wanted three things together: my vault only on my own Mac, code I can read, and agent access that is free and built right into the app.
-
-Here is the honest comparison:
+OpenPassword has the same core features as 1Password, for free and open source. Here is the comparison, honest about what is still coming:
 
 | | OpenPassword | 1Password |
 |---|---|---|
@@ -101,13 +153,15 @@ Here is the honest comparison:
 | Browser autofill | Yes (Chrome, Brave, Edge, Arc, macOS AutoFill) | Yes |
 | Travel Mode | Yes | Yes |
 | Import | 1Password, Bitwarden, CSV | Other password managers |
-| iPhone, Android, Windows | Not yet | Yes |
-| Shared team vaults | Not yet | Yes |
-| Independent security audit | Not yet | Yes |
+| iPhone app | In progress | Yes |
+| Sync between devices | Version 2 (OpenPassword Cloud) | Yes |
+| Shared team vaults | Version 2 (OpenPassword Cloud) | Yes |
+| Android, Windows | Planned | Yes |
+| Independent security audit | Planned | Yes |
 
 [^price]: 1Password Individual, regular price since March 2026, from [1password.com/pricing](https://1password.com/pricing/personal), checked 30 December 2026. New customers pay $2.99 in the first year.
 
-The "not yet" rows are real. I'm not going to pretend they aren't. That is what we are building next.
+The rows at the bottom are what we are building next. Star the repo to follow along.
 
 ## Install
 
@@ -121,7 +175,7 @@ npx openpassword install
 
 You install it once. After that, the app updates itself: when a new version is out, you see an **Update now** button.
 
-Needs macOS 14 or later. Got your passwords in 1Password, Bitwarden or a CSV? Import them on the first screen.
+Needs macOS 14 or later on a Mac with Apple Silicon (M1 or newer). Got your passwords in 1Password, Bitwarden or a CSV? Import them on the first screen.
 
 ## For AI agents
 
@@ -139,6 +193,10 @@ Each agent gets its own token with its own access level: metadata only, use-only
 
 Want Claude to review your security? Connect OpenPassword and ask *"check my security"*. It gets your score and what to fix, never a password.
 
+## Contribute
+
+If you want to help, I'd be really happy about it. Bug reports, ideas, design feedback, code, all of it counts. Start with an [issue](https://github.com/eliasconrad/openpassword/issues) or read [CONTRIBUTING.md](CONTRIBUTING.md). Security problems go through [SECURITY.md](SECURITY.md), not public issues.
+
 ## Build it yourself
 
 ```bash
@@ -149,6 +207,18 @@ swift run OpenPassword
 ```
 
 `swift test` runs the test suite. See [CONTRIBUTING.md](CONTRIBUTING.md) before you open a pull request.
+
+## Who's behind this
+
+<img src="https://github.com/eliasconrad.png" width="72" align="left" alt="Elias Conrad">
+
+Hi, I'm **Elias Conrad**, a developer from Pfarrkirchen in Bavaria, Germany. I build independent apps like [Scooly](https://apps.eliasconrad.eu/scooly/) and [Mute](https://apps.eliasconrad.eu/mute/). OpenPassword is the one I wanted for myself.
+
+I'm a real person, and this is my name on it. I'm not going to sell your data, and the design makes sure I couldn't even if I wanted to: there is no server. If something looks wrong to you, talk to me directly.
+
+[Website](https://www.eliasconrad.eu) · [All my apps](https://apps.eliasconrad.eu) · [X @eliascnrd](https://x.com/eliascnrd) · [GitHub](https://github.com/eliasconrad)
+
+<br clear="left">
 
 ## Use at your own risk
 
@@ -163,5 +233,5 @@ AGPL-3.0-or-later. See [LICENSE](LICENSE), [NOTICE](NOTICE) and [TRADEMARK.md](T
 OpenPassword is not affiliated with 1Password, OpenCode or Proton.
 
 <p align="center">
-  Built in Bavaria by <a href="https://www.eliasconrad.eu">Elias Conrad</a> · <a href="https://x.com/eliascnrd">@eliascnrd</a>
+  Built in Pfarrkirchen, Bavaria, by <a href="https://www.eliasconrad.eu">Elias Conrad</a> · <a href="https://x.com/eliascnrd">@eliascnrd</a>
 </p>

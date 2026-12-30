@@ -14,10 +14,17 @@ OpenPassword at your own risk. Keep your own backup of everything important. The
 is in sections 15 ("Disclaimer of Warranty") and 16 ("Limitation of Liability") of the
 [license](LICENSE).
 
+## What leaves your Mac
+
+Nothing from your vault. There is no OpenPassword server and no account. The app connects to
+the internet for exactly two things: the update check on GitHub (can be turned off) and the
+breach check with Have I Been Pwned (off until you turn it on; it sends only the first 5
+characters of a SHA-1 hash). The agent server and the browser extension use only `127.0.0.1`.
+If you ever see OpenPassword connect anywhere else, please report it as a security issue.
+
 ## Report a vulnerability
 
 - Use GitHub private vulnerability reporting on the repository (Security, then Report a vulnerability).
-- Or email hello@eliasconrad.eu with "OpenPassword security" in the subject.
 - Do not open a public issue for security problems.
 
 Please include the affected version, steps to reproduce, and the impact. We aim to
